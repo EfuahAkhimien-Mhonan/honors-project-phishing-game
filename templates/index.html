@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Plenty of Phish in the Sea</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="game-room">
+
+    <h1>Plenty of Phish in the Sea</h1>
+    <p class="subtitle">Cyber Mystery Investigation Game</p>
+
+    <div class="case-file">
+      <h2 id="case-title">Case 001</h2>
+      <p id="case-story">Story goes here.</p>
+    </div>
+
+    <div class="suspect-area">
+      <img id="suspect1" class="screen" alt="Suspect 1">
+      <img id="suspect2" class="screen" alt="Suspect 2">
+      <img id="suspect3" class="screen" alt="Suspect 3">
+    </div>
+
+    <div class="evidence-panel">
+      <h3>Investigation Screen</h3>
+      <p id="details-text">Click a suspect screen to inspect it.</p>
+    </div>
+
+    <div class="clue-panel">
+      <h3>Evidence Checklist</h3>
+
+      <label><input type="checkbox" value="urgent"> Urgent language</label>
+      <label><input type="checkbox" value="suspicious-url"> Suspicious URL</label>
+      <label><input type="checkbox" value="grammar"> Grammar mistakes</label>
+      <label><input type="checkbox" value="personal-info"> Requests personal information</label>
+      <label><input type="checkbox" value="payment-request"> Requests payment</label>
+      <label><input type="checkbox" value="fake-login"> Fake login page</label>
+      <label><input type="checkbox" value="lookalike"> Lookalike domain or brand</label>
+      <label><input type="checkbox" value="too-good"> Too good to be true</label>
+      <label><input type="checkbox" value="unknown-sender"> Unknown sender</label>
+    </div>
+
+    <div class="accusation-panel">
+      <h3>Make Your Accusation</h3>
+
+      <select id="culprit-choice">
+        <option value="">--Choose suspect--</option>
+        <option value="suspect1">Suspect 1</option>
+        <option value="suspect2">Suspect 2</option>
+        <option value="suspect3">Suspect 3</option>
+      </select>
+
+      <button id="accuse-btn">Solve Case</button>
+      <button id="next-case-btn">Next Case</button>
+
+      <p id="result-text"></p>
+    </div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
