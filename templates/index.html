@@ -3,47 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <title>Plenty of Phish in the Sea</title>
-
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-  <div class="game-room">
-
+  <main class="game-room">
     <h1>Plenty of Phish in the Sea</h1>
     <p class="subtitle">Cyber Mystery Investigation Game</p>
 
-    <div class="case-file">
-      <h2 id="case-title">Case 001</h2>
-      <p id="case-story">Story goes here.</p>
-    </div>
+    <section class="case-file">
+      <h2 id="case-title">Case Title</h2>
+      <p id="case-story">Case story goes here.</p>
+    </section>
 
-    <div class="suspect-area">
-      <img id="suspect1" class="screen" alt="Suspect 1">
-      <img id="suspect2" class="screen" alt="Suspect 2">
-      <img id="suspect3" class="screen" alt="Suspect 3">
-    </div>
+    <section class="suspect-area">
+      <button id="suspect1" class="screen">Suspect 1</button>
+      <button id="suspect2" class="screen">Suspect 2</button>
+      <button id="suspect3" class="screen">Suspect 3</button>
+    </section>
 
-    <div class="evidence-panel">
+    <section class="evidence-panel">
       <h3>Investigation Screen</h3>
-      <p id="details-text">Click a suspect screen to inspect it.</p>
-    </div>
+      <div id="details-text">Click a suspect screen to inspect it.</div>
+    </section>
 
-    <div class="clue-panel">
-      <h3>Evidence Checklist</h3>
+    <section class="clue-panel">
+      <h3>Evidence Board</h3>
+      <p class="small-text">Click the evidence you found before making an accusation.</p>
 
-      <label><input type="checkbox" value="urgent"> Urgent language</label>
-      <label><input type="checkbox" value="suspicious-url"> Suspicious URL</label>
-      <label><input type="checkbox" value="grammar"> Grammar mistakes</label>
-      <label><input type="checkbox" value="personal-info"> Requests personal information</label>
-      <label><input type="checkbox" value="payment-request"> Requests payment</label>
-      <label><input type="checkbox" value="fake-login"> Fake login page</label>
-      <label><input type="checkbox" value="lookalike"> Lookalike domain or brand</label>
-      <label><input type="checkbox" value="too-good"> Too good to be true</label>
-      <label><input type="checkbox" value="unknown-sender"> Unknown sender</label>
-    </div>
+      <div class="clues">
+        <button class="clue-card" data-value="urgent">⚠ Urgent Language</button>
+        <button class="clue-card" data-value="suspicious-url">🔗 Suspicious URL</button>
+        <button class="clue-card" data-value="grammar">✍ Grammar Mistakes</button>
+        <button class="clue-card" data-value="personal-info">🪪 Personal Info Request</button>
+        <button class="clue-card" data-value="payment-request">💳 Payment Request</button>
+        <button class="clue-card" data-value="fake-login">🖥 Fake Login Page</button>
+        <button class="clue-card" data-value="lookalike">🎭 Lookalike Domain</button>
+        <button class="clue-card" data-value="too-good">🎁 Too Good To Be True</button>
+        <button class="clue-card" data-value="unknown-sender">❓ Unknown Sender</button>
+      </div>
+    </section>
 
-    <div class="accusation-panel">
+    <section class="accusation-panel">
       <h3>Make Your Accusation</h3>
 
       <select id="culprit-choice">
@@ -56,11 +57,28 @@
       <button id="accuse-btn">Solve Case</button>
       <button id="next-case-btn">Next Case</button>
 
+      <div class="reveal-card" id="reveal-card">
+        <div class="reveal-inner">
+          <div class="reveal-front">
+            <h3>Case File</h3>
+            <p>Submit your accusation to reveal the truth.</p>
+          </div>
+
+          <div class="reveal-back" id="reveal-back">
+            <h3 id="reveal-title">Result</h3>
+            <p id="reveal-message">Result message goes here.</p>
+          </div>
+        </div>
+      </div>
+
+      <button id="hint-btn" class="hint-btn hidden">Need a Hint?</button>
+      <p id="hint-text" class="hint-text hidden"></p>
+
       <p id="result-text"></p>
-    </div>
+    </section>
+  </main>
 
-  </div>
-
+  <script src="{{ url_for('static', filename='cases.js') }}"></script>
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
